@@ -15,20 +15,19 @@ function AddNew() {
         console.log(domain)
         console.log(publicationType)
         try {
-            const response = await fetch('/add', {
+            await fetch('/add', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body:
-                    JSON.stringify({
-                        title,
-                        author,
-                        year,
-                        domain,
-                        publicationType
-                    }),
-            })
+                body: JSON.stringify({
+                    title,
+                    author,
+                    year,
+                    domain,
+                    publicationType
+                }),
+            });
         }
         catch (error) {
             console.error('Error during search:', error);

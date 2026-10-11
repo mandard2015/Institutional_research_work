@@ -8,16 +8,13 @@ function Delete() {
         console.log(id)
         console.log(typeof (id))
         try {
-            const response = await fetch('/delete', {
+            await fetch('/delete', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body:
-                    JSON.stringify({
-                        id
-                    }),
-            })
+                body: JSON.stringify({ id }),
+            });
         }
         catch (error) {
             console.error('Error during search:', error);

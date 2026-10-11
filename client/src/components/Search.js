@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { Doughnut, Line, Bar } from 'react-chartjs-2';
 import { Chart, ArcElement, CategoryScale, LinearScale, PointElement, BarElement, LineElement} from 'chart.js'
@@ -20,9 +20,8 @@ function SearchForm() {
     const fetchDomainData = async () => {
       try {
         const response = await axios.get('/api/domain-distribution');
-        console.log(response.status)
+        console.log(response.status);
         setDomainData(response.data);
-        console.log(domainData)
       } catch (error) {
         console.error('Error fetching domain distribution data:', error);
       }
@@ -31,9 +30,8 @@ function SearchForm() {
     const fetchYearlyPublicationData = async () => {
       try {
         const response = await axios.get('/api/yearly-publication-count');
-        console.log(response.status)
+        console.log(response.status);
         setYearlyPublicationData(response.data);
-        console.log(domainData)
       } catch (error) {
         console.error('Error fetching yearly publication count data:', error);
       }
@@ -42,9 +40,8 @@ function SearchForm() {
     const fetchPublicationTrendData = async () => {
       try {
         const response = await axios.get('/api/publication-trend');
-        console.log(response.status)
+        console.log(response.status);
         setPublicationTrendData(response.data);
-        console.log(domainData)
       } catch (error) {
         console.error('Error fetching publication trend data data:', error);
       }
@@ -53,7 +50,7 @@ function SearchForm() {
     fetchDomainData();
     fetchPublicationTrendData();
     fetchYearlyPublicationData();
-  }, [filter]);
+  }, []);
 
   const domainChartOptions = {
     responsive: true,
@@ -206,24 +203,22 @@ function SearchForm() {
     ],
   };
 
-  const handleSearch = async () => {
-    // e.preventDefault();
-    console.log(filter)
+  const handleSearch = useCallback(async () => {
+    console.log(filter);
     try {
       const response = await axios.get('/api/research', {
-        params: filter
+        params: filter,
       });
-      console.log(response.status)
+      console.log(response.status);
       setResults(response.data);
-      console.log(results)
     } catch (error) {
       console.error('Error during search:', error);
     }
-  };
+  }, [filter]);
 
   useEffect(() => {
     handleSearch();
-  }, []);
+  }, [handleSearch]);
 
   return (
     <div  style={{ display: 'flex', justifyContent: 'space-around' }}>

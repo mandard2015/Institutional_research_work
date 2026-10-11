@@ -1,5 +1,4 @@
 import React from 'react';
-import { Doughnut } from 'react-chartjs-2';
 //import "bootstrap/dist/css/bootstrap.min.css";
 
 import Search from './components/Search';

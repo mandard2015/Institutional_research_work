@@ -11,22 +11,21 @@ function Edit(){
 
     const handleEdit = async()=>{
         console.log(id)
-        try{
-            const response = await fetch('/edit',{
-                method:'POST',
+        try {
+            await fetch('/edit', {
+                method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                  },
-                  body:
-                   JSON.stringify({
+                },
+                body: JSON.stringify({
                     id,
                     title,
                     author,
                     year,
                     domain,
                     publicationType
-                  }),
-            })
+                }),
+            });
         }
         catch (error) {
             console.error('Error during search:', error);
