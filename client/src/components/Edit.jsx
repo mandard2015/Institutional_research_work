@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { editorFetch } from '../editorApi';
 
-function Edit(){
+function Edit() {
 
     const [id, setId] = useState('');
     const[title,setTitle]= useState('');
@@ -9,10 +10,10 @@ function Edit(){
     const [domain, setDomain] = useState('');
     const [publicationType, setPublicationType] = useState('');
 
-    const handleEdit = async()=>{
-        console.log(id)
+    const handleEdit = async(event) => {
+        event.preventDefault();
         try {
-            await fetch('/edit', {
+            await editorFetch('/edit', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -28,7 +29,8 @@ function Edit(){
             });
         }
         catch (error) {
-            console.error('Error during search:', error);
+            console.error('Error editing research:', error);
+            window.alert(error.message);
         }
     }
 
@@ -91,7 +93,7 @@ function Edit(){
                     </div>
                 </div>
                 <div className="text-center">
-                    <button type="submit" className="btn btn-primary" onClick={handleEdit}>Edit</button>
+                    <button type="submit" className="btn btn-primary">Edit</button>
                 </div>
                 
             </form>

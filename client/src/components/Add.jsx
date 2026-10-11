@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { editorFetch } from '../editorApi';
 
 function AddNew() {
 
@@ -8,14 +9,10 @@ function AddNew() {
     const [domain, setDomain] = useState('');
     const [publicationType, setPublicationType] = useState('');
 
-    const handleAdd = async () => {
-        console.log(title)
-        console.log(author)
-        console.log(year)
-        console.log(domain)
-        console.log(publicationType)
+    const handleAdd = async (event) => {
+        event.preventDefault();
         try {
-            await fetch('/add', {
+            await editorFetch('/add', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -30,7 +27,8 @@ function AddNew() {
             });
         }
         catch (error) {
-            console.error('Error during search:', error);
+            console.error('Error adding research:', error);
+            window.alert(error.message);
         }
     }
 
@@ -91,7 +89,7 @@ function AddNew() {
                     </div>
                 </div>
                 <div className="text-center">
-                    <button type="button" className="btn btn-primary" onClick={handleAdd}>Add</button>
+                    <button type="submit" className="btn btn-primary">Add</button>
                 </div>
 
             </form>

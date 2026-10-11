@@ -7,4 +7,5 @@ research.db
 instance/
 client/node_modules/
 client/build/
+client/dist/
 .pytest_cache/

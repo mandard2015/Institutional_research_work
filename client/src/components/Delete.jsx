@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
+import { editorFetch } from '../editorApi';
 
 function Delete() {
 
     const [id, setId] = useState('');
 
     const handleDel = async () => {
-        console.log(id)
-        console.log(typeof (id))
         try {
-            await fetch('/delete', {
+            await editorFetch('/delete', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -17,7 +16,8 @@ function Delete() {
             });
         }
         catch (error) {
-            console.error('Error during search:', error);
+            console.error('Error deleting research:', error);
+            window.alert(error.message);
         }
     }
 
